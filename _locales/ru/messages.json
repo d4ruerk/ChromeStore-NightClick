@@ -1,0 +1,21 @@
+{
+  "extName": { "message": "NightClick" },
+  "extDescription": { "message": "Умная темная тема для всех сайтов, разблокировка правого клика и автопропуск для стриминга." },
+  "darkModeTitle": { "message": "Умная темная тема" },
+  "darkModeDesc": { "message": "Включает родную темную тему или применяет комфортный темный стиль для светлых сайтов" },
+  "rightClickTitle": { "message": "Разблокировать правый клик" },
+  "rightClickDesc": { "message": "Возвращает контекстное меню, выделение и копирование на сайтах с блокировкой" },
+  "streamingTitle": { "message": "Автопропуск стриминга" },
+  "skipIntroTitle": { "message": "Пропустить заставку" },
+  "skipIntroDesc": { "message": "Пропускает интро и титры на Netflix, Prime Video, Disney+ и др." },
+  "autoNextTitle": { "message": "Следующая серия" },
+  "autoNextDesc": { "message": "Автоматически переходит к следующей серии" },
+  "settingsTitle": { "message": "Настройки" },
+  "settingLanguage": { "message": "Язык" },
+  "settingLanguageDesc": { "message": "Выберите язык интерфейса" },
+  "homeTitle": { "message": "Главная" },
+  "supportBtn": { "message": "Поддержать на Ko-fi" },
+  "legalNotice": { "message": "Соответствует GDPR (EU 2016/679). Без сбора данных, 100% локальная обработка." },
+  "versionLabel": { "message": "Версия" },
+  "authorLabel": { "message": "Автор" }
+}

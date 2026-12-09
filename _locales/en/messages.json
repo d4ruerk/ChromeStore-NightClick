@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "NightClick"
+  },
+  "extDescription": {
+    "message": "Smart dark mode for all websites, right-click and copy unlocker, and auto-skip for streaming services."
+  },
+  "darkModeTitle": {
+    "message": "Smart Dark Mode"
+  },
+  "darkModeDesc": {
+    "message": "Activates native dark mode if supported, or generates comfortable dark styling for light-only sites"
+  },
+  "rightClickTitle": {
+    "message": "Unlock Right-Click"
+  },
+  "rightClickDesc": {
+    "message": "Restores context menu, text selection and copying on sites that block them"
+  },
+  "streamingTitle": {
+    "message": "Streaming Auto-Skip"
+  },
+  "skipIntroTitle": {
+    "message": "Skip intro / recap"
+  },
+  "skipIntroDesc": {
+    "message": "Skips intros, recaps and credits on Netflix, Prime Video, Disney+, Crunchyroll and Paramount+"
+  },
+  "autoNextTitle": {
+    "message": "Auto next episode"
+  },
+  "autoNextDesc": {
+    "message": "Automatically advances to the next episode"
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "settingLanguage": {
+    "message": "Language"
+  },
+  "settingLanguageDesc": {
+    "message": "Choose UI display language"
+  },
+  "homeTitle": {
+    "message": "Main screen"
+  },
+  "supportBtn": {
+    "message": "Support on Ko-fi"
+  },
+  "legalNotice": {
+    "message": "GDPR (EU 2016/679) compliant. Zero data collection, 100% on-device processing."
+  },
+  "versionLabel": {
+    "message": "Version"
+  },
+  "authorLabel": {
+    "message": "Author"
+  }
+}
