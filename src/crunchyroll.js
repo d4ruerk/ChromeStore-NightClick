@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * crunchyroll.js
  * Configurazione di Skippy per Crunchyroll: sigla/recap/titoli di coda ed

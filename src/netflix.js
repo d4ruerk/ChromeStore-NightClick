@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * netflix.js
  * Configurazione di Skippy per Netflix: sigla/intro, recap ed episodio

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * amazon.js
  * Configurazione di Skippy per Amazon Prime Video: sigla, recap, crediti ed
