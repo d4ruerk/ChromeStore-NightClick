@@ -1,0 +1,21 @@
+{
+  "extName": { "message": "NightClick" },
+  "extDescription": { "message": "Modo oscuro inteligente para todos los sitios web, desbloqueo de clic derecho y auto-skip para streaming." },
+  "darkModeTitle": { "message": "Modo Oscuro Inteligente" },
+  "darkModeDesc": { "message": "Activa el modo oscuro nativo o aplica estilo oscuro para sitios solo claros" },
+  "rightClickTitle": { "message": "Desbloquear Clic Derecho" },
+  "rightClickDesc": { "message": "Restaura el menú contextual, selección y copia en sitios que los bloquean" },
+  "streamingTitle": { "message": "Auto-Skip de Streaming" },
+  "skipIntroTitle": { "message": "Saltar intro / resumen" },
+  "skipIntroDesc": { "message": "Salta intros y créditos en Netflix, Prime Video, Disney+, etc." },
+  "autoNextTitle": { "message": "Siguiente episodio auto" },
+  "autoNextDesc": { "message": "Avanza automáticamente al siguiente episodio" },
+  "settingsTitle": { "message": "Ajustes" },
+  "settingLanguage": { "message": "Idioma" },
+  "settingLanguageDesc": { "message": "Elige el idioma de la interfaz" },
+  "homeTitle": { "message": "Inicio" },
+  "supportBtn": { "message": "Apoyar en Ko-fi" },
+  "legalNotice": { "message": "Conforme al RGPD (UE 2016/679). Cero recopilación de datos, 100% procesamiento local." },
+  "versionLabel": { "message": "Versión" },
+  "authorLabel": { "message": "Autor" }
+}

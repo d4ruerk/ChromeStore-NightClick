@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "NightClick"
+  },
+  "extDescription": {
+    "message": "Tema scuro intelligente per tutti i siti, sblocco click destro e selezione, auto-skip per piattaforme streaming."
+  },
+  "darkModeTitle": {
+    "message": "Dark Mode Intelligente"
+  },
+  "darkModeDesc": {
+    "message": "Rileva e attiva la dark mode nativa, oppure applica un tema scuro confortevole sui siti solo chiari"
+  },
+  "rightClickTitle": {
+    "message": "Sblocca Click Destro"
+  },
+  "rightClickDesc": {
+    "message": "Consente il click destro, la selezione e la copia sui siti che li disattivano"
+  },
+  "streamingTitle": {
+    "message": "Streaming Auto-Skip"
+  },
+  "skipIntroTitle": {
+    "message": "Salta intro / recap"
+  },
+  "skipIntroDesc": {
+    "message": "Salta sigla, intro, recap e crediti su Netflix, Prime Video, Disney+, Crunchyroll e Paramount+"
+  },
+  "autoNextTitle": {
+    "message": "Episodio successivo"
+  },
+  "autoNextDesc": {
+    "message": "Avanza automaticamente all'episodio successivo"
+  },
+  "settingsTitle": {
+    "message": "Impostazioni"
+  },
+  "settingLanguage": {
+    "message": "Lingua"
+  },
+  "settingLanguageDesc": {
+    "message": "Scegli la lingua dell'interfaccia"
+  },
+  "homeTitle": {
+    "message": "Schermata principale"
+  },
+  "supportBtn": {
+    "message": "Supporta su Ko-fi"
+  },
+  "legalNotice": {
+    "message": "Conforme a GDPR (UE 2016/679) e D.Lgs. 196/2003 (Italia). Zero raccolta dati, 100% elaborazione locale."
+  },
+  "versionLabel": {
+    "message": "Versione"
+  },
+  "authorLabel": {
+    "message": "Autore"
+  }
+}
