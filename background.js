@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
- * background.js – NightClick v1.0.0
+ * background.js – NightClick v1.0.1
  * Minimal MV3 background script (Chrome Service Worker & Firefox Event Page).
  * Initializes default local preferences without any external network calls.
  */

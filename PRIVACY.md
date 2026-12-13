@@ -1,8 +1,8 @@
 # Privacy Policy & Legal Notice — NightClick
 
-**Last updated / Ultimo aggiornamento:** 2026-12-09  
-**Version / Versione:** 1.0.0  
-**Developer / Sviluppatore:** d4ruerk1 ([GitHub](https://github.com/d4ruerk1/ChromeStore-NightClick))  
+**Last updated / Ultimo aggiornamento:** 2026-12-13  
+**Version / Versione:** 1.0.1  
+**Developer / Sviluppatore:** d4ruerk ([GitHub](https://github.com/d4ruerk/ChromeStore-NightClick))  
 **License / Licenza:** GNU General Public License v3.0 or later ([LICENSE](LICENSE))
 
 ---

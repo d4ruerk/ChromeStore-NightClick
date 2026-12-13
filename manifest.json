@@ -2,11 +2,11 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "NightClick",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
-  "author": "d4ruerk1",
-  "homepage_url": "https://github.com/d4ruerk1/ChromeStore-NightClick",
+  "author": "d4ruerk",
+  "homepage_url": "https://github.com/d4ruerk/ChromeStore-NightClick",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -125,7 +125,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "nightclick@d4ruerk1",
+      "id": "nightclick@d4ruerk",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [

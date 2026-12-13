@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
- * popup.js – NightClick v1.0.0
+ * popup.js – NightClick v1.0.1
  * Logica del popup con supporto i18n dinamico da _locales, persistenza
  * Promise-safe su Chrome/Firefox e reset delle preferenze locali.
  */
@@ -105,7 +105,7 @@ function setVersionBadges() {
     const manifest = api && api.runtime && typeof api.runtime.getManifest === 'function'
       ? api.runtime.getManifest()
       : null;
-    const version = (manifest && manifest.version) ? manifest.version : '1.0.0';
+    const version = (manifest && manifest.version) ? manifest.version : '1.0.1';
     const badge = $('versionBadge');
     const pill = $('versionPill');
     if (badge) badge.textContent = `v${version}`;
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (coffeeBtn) {
     coffeeBtn.addEventListener('click', () => {
       if (api && api.tabs && typeof api.tabs.create === 'function') {
-        api.tabs.create({ url: 'https://ko-fi.com/d4ruerk1' });
+        api.tabs.create({ url: 'https://ko-fi.com/d4ruerk' });
       }
     });
   }

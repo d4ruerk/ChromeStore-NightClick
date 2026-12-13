@@ -5,7 +5,7 @@
 [![Browsers](https://img.shields.io/badge/Browsers-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Firefox-informational.svg)](manifest.json)
 [![Privacy](https://img.shields.io/badge/Privacy-Zero%20Data%20Collection-success.svg)](PRIVACY.md)
 
-Estensione browser **Manifest V3** cross-browser per **Chromium** (Google Chrome, Brave, Microsoft Edge) e **Firefox**, progettata da **d4ruerk1** con approccio *privacy-first*, zero telemetria ed elaborazione 100% locale.
+Estensione browser **Manifest V3** cross-browser per **Chromium** (Google Chrome, Brave, Microsoft Edge) e **Firefox**, progettata da **d4ruerk** con approccio *privacy-first*, zero telemetria ed elaborazione 100% locale.
 
 ---
 
@@ -88,7 +88,7 @@ Lo script [scripts/build.sh](scripts/build.sh) genera un unico archivio cross-br
 ```
 
 Output generato nella directory padre:
-- `NightClick-1.0.0.zip` (contiene `background.service_worker` per Chromium, `background.scripts` e `browser_specific_settings.gecko` per Firefox)
+- `NightClick-1.0.1.zip` (contiene `background.service_worker` per Chromium, `background.scripts` e `browser_specific_settings.gecko` per Firefox)
 
 ---
 
@@ -122,7 +122,7 @@ Netflix, Amazon Prime Video, Disney+, Crunchyroll e Paramount+ sono marchi regis
 
 ## Supporto
 Se NightClick ti è utile e vuoi supportare lo sviluppo open source:
-👉 **[Offri un caffè su Ko-fi](https://ko-fi.com/d4ruerk1)**
+👉 **[Offri un caffè su Ko-fi](https://ko-fi.com/d4ruerk)**
 
 ## Licenza
 Rilasciato sotto licenza **GNU General Public License v3.0 or later** ([LICENSE](LICENSE)).

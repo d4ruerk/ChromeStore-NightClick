@@ -437,7 +437,7 @@ function skippyFindActiveVideo(scope) {
  */
 function skippyCreateAutoSkipLoop(config) {
   let settings = Object.assign({}, SKIPPY_DEFAULTS);
-  skippyGetSettings((s) => { settings = s; });
+  let settingsLoaded = false; // nessun clic finché le preferenze non sono lette
   skippyWatchSettings((updates) => { Object.assign(settings, updates); });
 
   const intervalMs = config.intervalMs || 250;
@@ -582,7 +582,7 @@ function skippyCreateAutoSkipLoop(config) {
   }
 
   function tick() {
-    if (document.hidden) return;
+    if (!settingsLoaded || document.hidden) return;
     const container = config.getContainer();
     // Se non c'è un player attivo (es. schermata di caricamento tra un
     // episodio e l'altro, o pagine del sito fuori dalla riproduzione) non
@@ -704,6 +704,10 @@ function skippyCreateAutoSkipLoop(config) {
   }
 
   rescopeObserver(null);
-  tick();
   setInterval(tick, intervalMs);
+  skippyGetSettings((s) => {
+    Object.assign(settings, s);
+    settingsLoaded = true;
+    tick();
+  });
 }

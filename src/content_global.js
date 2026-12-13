@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
- * content_global.js – NightClick v1.0.0
+ * content_global.js – NightClick v1.0.1
  * Gestione globale di:
  * 1. Smart Dark Mode (Modalità Notte Intelligente di precisione)
  * 2. Safe Right-Click & Selection Unlocker (Sblocco non distruttivo del click destro)
  *
- * Realizzato nello stile d4ruerk1: performante, non invasivo, privacy-first.
+ * Realizzato nello stile d4ruerk: performante, non invasivo, privacy-first.
  */
 
 (() => {
@@ -56,7 +56,6 @@
         background-color: #131217 !important;
         min-height: 100vh !important;
         color-scheme: dark !important;
-        transition: filter 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
       }
 
       /* Protezione multimediale avanzata: preserva fedelmente immagini, video, canvas e banner */
@@ -362,7 +361,7 @@
     if (!currentSettings.darkMode) return;
     if (observerTimer) clearTimeout(observerTimer);
     observerTimer = setTimeout(() => {
-      applyDarkMode(true);
+      if (currentSettings.darkMode) applyDarkMode(true);
     }, 120);
   });
 
