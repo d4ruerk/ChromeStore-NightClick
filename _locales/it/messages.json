@@ -8,14 +8,23 @@
   "darkModeTitle": {
     "message": "Dark Mode Intelligente"
   },
+  "darkModeToggle": {
+    "message": "Modalità Notte"
+  },
   "darkModeDesc": {
     "message": "Rileva e attiva la dark mode nativa, oppure applica un tema scuro confortevole sui siti solo chiari"
   },
   "rightClickTitle": {
     "message": "Sblocca Click Destro"
   },
+  "rightClickToggle": {
+    "message": "Abilita Click Destro & Copia"
+  },
   "rightClickDesc": {
     "message": "Consente il click destro, la selezione e la copia sui siti che li disattivano"
+  },
+  "safeModeNote": {
+    "message": "Safe Mode: preserva la stabilità delle web app e i click standard. Destinato ad accessibilità e uso personale lecito."
   },
   "streamingTitle": {
     "message": "Streaming Auto-Skip"
@@ -41,6 +50,18 @@
   "settingLanguageDesc": {
     "message": "Scegli la lingua dell'interfaccia"
   },
+  "resetTitle": {
+    "message": "Ripristina preferenze"
+  },
+  "resetDesc": {
+    "message": "Riporta le impostazioni ai valori predefiniti locali"
+  },
+  "resetBtn": {
+    "message": "Ripristina"
+  },
+  "resetDone": {
+    "message": "Ripristinato!"
+  },
   "homeTitle": {
     "message": "Schermata principale"
   },
@@ -48,7 +69,13 @@
     "message": "Supporta su Ko-fi"
   },
   "legalNotice": {
-    "message": "Conforme a GDPR (UE 2016/679) e D.Lgs. 196/2003 (Italia). Zero raccolta dati, 100% elaborazione locale."
+    "message": "Conforme a GDPR (UE 2016/679), Codice Privacy (D.Lgs. 196/2003 e 101/2018) ed ePrivacy (Dir. 2002/58/CE). Zero raccolta dati, 100% elaborazione locale."
+  },
+  "licenseLabel": {
+    "message": "GPL-3.0"
+  },
+  "privacyLink": {
+    "message": "Privacy e Note Legali"
   },
   "versionLabel": {
     "message": "Versione"

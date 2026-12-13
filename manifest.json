@@ -24,19 +24,19 @@
     }
   },
   "permissions": [
-    "storage",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "<all_urls>"
+    "storage"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
   },
   "content_scripts": [
     {
       "matches": [
-        "<all_urls>"
+        "http://*/*",
+        "https://*/*"
       ],
       "js": [
         "compat.js",
@@ -48,9 +48,10 @@
     },
     {
       "matches": [
-        "*://*.netflix.com/watch/*"
+        "*://*.netflix.com/*"
       ],
       "js": [
+        "compat.js",
         "src/core.js",
         "src/netflix.js"
       ],
@@ -81,6 +82,7 @@
         "*://*.amazon.sg/*"
       ],
       "js": [
+        "compat.js",
         "src/core.js",
         "src/amazon.js"
       ],
@@ -91,6 +93,7 @@
         "*://*.disneyplus.com/*"
       ],
       "js": [
+        "compat.js",
         "src/core.js",
         "src/disney.js"
       ],
@@ -101,6 +104,7 @@
         "*://*.crunchyroll.com/*"
       ],
       "js": [
+        "compat.js",
         "src/core.js",
         "src/crunchyroll.js"
       ],
@@ -112,6 +116,7 @@
         "*://*.paramountplus.com/*"
       ],
       "js": [
+        "compat.js",
         "src/core.js",
         "src/paramount.js"
       ],
@@ -121,7 +126,12 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "nightclick@d4ruerk1",
-      "strict_min_version": "115.0"
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
 }

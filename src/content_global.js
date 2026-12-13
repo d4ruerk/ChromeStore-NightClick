@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * content_global.js – NightClick v1.0.0
  * Gestione globale di:
@@ -10,13 +11,12 @@
 (() => {
   'use strict';
 
-  // API polyfill
-  const api = (typeof browser !== 'undefined' && browser.runtime) ? browser : chrome;
-  if (!api || !api.storage) return;
+  const storage = globalThis.ncStorage;
+  if (!storage) return;
 
   const NC_STYLE_ID = 'nc-global-styles';
 
-  let currentSettings = {
+  const currentSettings = {
     darkMode: true,
     enableRightClick: false
   };
@@ -54,6 +54,7 @@
       html[data-nc-dark="custom"] {
         filter: invert(0.92) hue-rotate(180deg) brightness(0.96) contrast(0.94) !important;
         background-color: #131217 !important;
+        min-height: 100vh !important;
         color-scheme: dark !important;
         transition: filter 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
       }
@@ -62,12 +63,11 @@
       html[data-nc-dark="custom"] img,
       html[data-nc-dark="custom"] video,
       html[data-nc-dark="custom"] canvas,
-      html[data-nc-dark="custom"] picture,
       html[data-nc-dark="custom"] iframe,
       html[data-nc-dark="custom"] embed,
       html[data-nc-dark="custom"] object,
       html[data-nc-dark="custom"] [style*="background-image"] {
-        filter: invert(1.08) hue-rotate(180deg) !important;
+        filter: invert(1) hue-rotate(180deg) !important;
       }
 
       /* Non invertire due volte gli elementi nidificati */
@@ -98,7 +98,6 @@
         -moz-user-select: text !important;
         -ms-user-select: text !important;
         user-select: text !important;
-        pointer-events: auto !important;
       }
     `;
 
@@ -107,7 +106,10 @@
       target.appendChild(style);
     } else {
       document.addEventListener('DOMContentLoaded', () => {
-        (document.documentElement || document.head).appendChild(style);
+        const fallbackTarget = document.documentElement || document.head;
+        if (fallbackTarget && !document.getElementById(NC_STYLE_ID)) {
+          fallbackTarget.appendChild(style);
+        }
       }, { once: true });
     }
   }
@@ -122,6 +124,9 @@
     }
     const match = colorStr.match(/\d+(\.\d+)?/g);
     if (!match || match.length < 3) return null;
+    if (match.length >= 4 && Number(match[3]) < 0.1) {
+      return null;
+    }
     const r = Number(match[0]);
     const g = Number(match[1]);
     const b = Number(match[2]);
@@ -133,80 +138,99 @@
     const body = document.body;
     if (!docEl) return false;
 
-    // 1. Meta tag color-scheme esplicito
-    const metaScheme = document.querySelector('meta[name="color-scheme"]');
-    if (metaScheme && metaScheme.content && metaScheme.content.includes('dark')) {
-      return true;
+    const prevMode = docEl.getAttribute('data-nc-dark');
+    if (prevMode === 'custom') {
+      docEl.removeAttribute('data-nc-dark');
     }
 
-    // 2. Controllo attributi comuni di tema scuro (GitHub, Bootstrap 5.3+, DaisyUI, Tailwind)
-    const darkAttrs = ['data-theme', 'data-color-mode', 'data-bs-theme', 'theme', 'color-mode'];
-    const darkValues = ['dark', 'dim', 'night', 'black'];
-
-    for (const el of [docEl, body]) {
-      if (!el) continue;
-      for (const attr of darkAttrs) {
-        const val = (el.getAttribute(attr) || '').toLowerCase();
-        if (darkValues.some((d) => val.includes(d))) {
+    try {
+      // 1. Meta tag color-scheme esplicito
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      if (metaScheme && metaScheme.content) {
+        const tokens = metaScheme.content.toLowerCase().trim().split(/\s+/);
+        const hasDark = tokens.includes('dark');
+        const hasLight = tokens.includes('light');
+        if (hasDark && !hasLight) {
+          return true;
+        }
+        if (hasDark && hasLight && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
           return true;
         }
       }
-    }
 
-    // 3. Controllo classi CSS comuni di tema scuro
-    const darkClasses = [
-      'dark',
-      'dark-theme',
-      'theme-dark',
-      'night-mode',
-      'night',
-      'theme--dark',
-      'theme-black',
-      'vscode-dark'
-    ];
-    for (const cls of darkClasses) {
-      if (docEl.classList.contains(cls) || (body && body.classList.contains(cls))) {
-        return true;
-      }
-    }
+      // 2. Controllo attributi comuni di tema scuro (GitHub, Bootstrap 5.3+, DaisyUI, Tailwind)
+      const darkAttrs = ['data-theme', 'data-color-mode', 'data-bs-theme', 'theme', 'color-mode'];
+      const darkValues = ['dark', 'dim', 'night', 'black'];
 
-    // 4. Controllo media query CSS prefers-color-scheme nelle regole caricate
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        const sheets = document.styleSheets;
-        for (let i = 0; i < Math.min(sheets.length, 12); i++) {
-          try {
-            const rules = sheets[i].cssRules || sheets[i].rules;
-            if (rules) {
-              for (let j = 0; j < Math.min(rules.length, 30); j++) {
-                if (rules[j].media && rules[j].media.mediaText.includes('prefers-color-scheme: dark')) {
-                  return true;
-                }
-              }
-            }
-          } catch (_) {}
+      for (const el of [docEl, body]) {
+        if (!el) continue;
+        for (const attr of darkAttrs) {
+          const val = (el.getAttribute(attr) || '').toLowerCase();
+          if (darkValues.some((d) => val.includes(d))) {
+            return true;
+          }
         }
       }
-    } catch (_) {}
 
-    // 5. Analisi del colore di sfondo effettivo computato (html, body, #root, #__next, #app, main)
-    const candidates = [docEl, body];
-    const spaRoots = ['#root', '#__next', '#app', 'main'];
-    for (const sel of spaRoots) {
-      const el = document.querySelector(sel);
-      if (el) candidates.push(el);
-    }
+      // 3. Controllo classi CSS comuni di tema scuro
+      const darkClasses = [
+        'dark',
+        'dark-theme',
+        'theme-dark',
+        'night-mode',
+        'night',
+        'theme--dark',
+        'theme-black',
+        'vscode-dark'
+      ];
+      for (const cls of darkClasses) {
+        if (docEl.classList.contains(cls) || (body && body.classList.contains(cls))) {
+          return true;
+        }
+      }
 
-    for (const el of candidates) {
-      if (!el) continue;
-      const bg = window.getComputedStyle(el).backgroundColor;
-      const lum = parseLuminance(bg);
-      if (lum !== null && lum < 0.35) {
-        return true;
+      // 4. Controllo media query CSS prefers-color-scheme nelle regole caricate
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          const sheets = document.styleSheets;
+          for (let i = 0; i < Math.min(sheets.length, 12); i++) {
+            try {
+              const rules = sheets[i].cssRules || sheets[i].rules;
+              if (rules) {
+                for (let j = 0; j < Math.min(rules.length, 30); j++) {
+                  if (rules[j].media && rules[j].media.mediaText.includes('prefers-color-scheme: dark')) {
+                    return true;
+                  }
+                }
+              }
+            } catch (_) {}
+          }
+        }
+      } catch (_) {}
+
+      // 5. Analisi del colore di sfondo effettivo computato (html, body, #root, #__next, #app, main)
+      const candidates = [docEl, body];
+      const spaRoots = ['#root', '#__next', '#app', 'main'];
+      for (const sel of spaRoots) {
+        const el = document.querySelector(sel);
+        if (el) candidates.push(el);
+      }
+
+      for (const el of candidates) {
+        if (!el) continue;
+        const bg = window.getComputedStyle(el).backgroundColor;
+        const lum = parseLuminance(bg);
+        if (lum !== null && lum < 0.35) {
+          return true;
+        }
+      }
+
+      return false;
+    } finally {
+      if (prevMode === 'custom') {
+        docEl.setAttribute('data-nc-dark', 'custom');
       }
     }
-
-    return false;
   }
 
   function applyDarkMode(enabled) {
@@ -214,18 +238,17 @@
     if (!docEl) return;
 
     if (!enabled) {
-      docEl.removeAttribute('data-nc-dark');
+      if (docEl.hasAttribute('data-nc-dark')) {
+        docEl.removeAttribute('data-nc-dark');
+      }
       return;
     }
 
     injectGlobalCSS();
 
-    if (detectNativeDarkMode()) {
-      docEl.setAttribute('data-nc-dark', 'native');
-      docEl.style.setProperty('color-scheme', 'dark');
-    } else {
-      docEl.setAttribute('data-nc-dark', 'custom');
-      docEl.style.setProperty('color-scheme', 'dark');
+    const targetMode = detectNativeDarkMode() ? 'native' : 'custom';
+    if (docEl.getAttribute('data-nc-dark') !== targetMode) {
+      docEl.setAttribute('data-nc-dark', targetMode);
     }
   }
 
@@ -238,6 +261,10 @@
     if (e.shiftKey) return;
 
     e.stopImmediatePropagation();
+
+    if (document.oncontextmenu) {
+      try { document.oncontextmenu = null; } catch (_) {}
+    }
 
     // Rimuovi handler inline e attributi di blocco sull'albero degli elementi
     let node = e.target;
@@ -256,22 +283,7 @@
     }
   }
 
-  function handleSelectStart(e) {
-    if (!currentSettings.enableRightClick) return;
-    e.stopImmediatePropagation();
-  }
-
-  function handleCopy(e) {
-    if (!currentSettings.enableRightClick) return;
-    e.stopImmediatePropagation();
-  }
-
-  function handleCut(e) {
-    if (!currentSettings.enableRightClick) return;
-    e.stopImmediatePropagation();
-  }
-
-  function handleDragStart(e) {
+  function stopUnlockPropagation(e) {
     if (!currentSettings.enableRightClick) return;
     e.stopImmediatePropagation();
   }
@@ -280,21 +292,21 @@
     const docEl = document.documentElement;
     if (!docEl) return;
 
+    const unlockEvents = ['selectstart', 'copy', 'cut', 'dragstart'];
+
     if (enabled) {
       injectGlobalCSS();
       docEl.setAttribute('data-nc-rightclick', 'true');
       window.addEventListener('contextmenu', handleContextMenu, true);
-      window.addEventListener('selectstart', handleSelectStart, true);
-      window.addEventListener('copy', handleCopy, true);
-      window.addEventListener('cut', handleCut, true);
-      window.addEventListener('dragstart', handleDragStart, true);
+      for (const evt of unlockEvents) {
+        window.addEventListener(evt, stopUnlockPropagation, true);
+      }
     } else {
       docEl.removeAttribute('data-nc-rightclick');
       window.removeEventListener('contextmenu', handleContextMenu, true);
-      window.removeEventListener('selectstart', handleSelectStart, true);
-      window.removeEventListener('copy', handleCopy, true);
-      window.removeEventListener('cut', handleCut, true);
-      window.removeEventListener('dragstart', handleDragStart, true);
+      for (const evt of unlockEvents) {
+        window.removeEventListener(evt, stopUnlockPropagation, true);
+      }
     }
   }
 
@@ -307,32 +319,32 @@
     applyRightClickUnlocker(currentSettings.enableRightClick);
   }
 
-  // Lettura preferenze iniziali
-  api.storage.local.get({
+  // Lettura preferenze iniziali (Promise-safe su Chrome e Firefox)
+  storage.get({
     darkMode: true,
     enableRightClick: false
-  }, (items) => {
+  }).then((items) => {
     if (items) {
       currentSettings.darkMode = !!items.darkMode;
       currentSettings.enableRightClick = !!items.enableRightClick;
     }
     syncAll();
+  }).catch(() => {
+    syncAll();
   });
 
   // Reattività istantanea ai cambiamenti nelle opzioni
-  if (api.storage.onChanged) {
-    api.storage.onChanged.addListener((changes, area) => {
-      if (area !== 'local') return;
-      if (changes.darkMode !== undefined) {
-        currentSettings.darkMode = !!changes.darkMode.newValue;
-        applyDarkMode(currentSettings.darkMode);
-      }
-      if (changes.enableRightClick !== undefined) {
-        currentSettings.enableRightClick = !!changes.enableRightClick.newValue;
-        applyRightClickUnlocker(currentSettings.enableRightClick);
-      }
-    });
-  }
+  storage.onChanged((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.darkMode !== undefined) {
+      currentSettings.darkMode = !!changes.darkMode.newValue;
+      applyDarkMode(currentSettings.darkMode);
+    }
+    if (changes.enableRightClick !== undefined) {
+      currentSettings.enableRightClick = !!changes.enableRightClick.newValue;
+      applyRightClickUnlocker(currentSettings.enableRightClick);
+    }
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
@@ -375,5 +387,4 @@
   } else {
     setupObserver();
   }
-
 })();

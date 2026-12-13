@@ -8,14 +8,23 @@
   "darkModeTitle": {
     "message": "Smart Dark Mode"
   },
+  "darkModeToggle": {
+    "message": "Night Mode"
+  },
   "darkModeDesc": {
     "message": "Activates native dark mode if supported, or generates comfortable dark styling for light-only sites"
   },
   "rightClickTitle": {
     "message": "Unlock Right-Click"
   },
+  "rightClickToggle": {
+    "message": "Enable Right-Click & Copy"
+  },
   "rightClickDesc": {
     "message": "Restores context menu, text selection and copying on sites that block them"
+  },
+  "safeModeNote": {
+    "message": "Safe Mode: preserves web app stability and standard clicks. Intended for accessibility and legitimate personal use."
   },
   "streamingTitle": {
     "message": "Streaming Auto-Skip"
@@ -41,6 +50,18 @@
   "settingLanguageDesc": {
     "message": "Choose UI display language"
   },
+  "resetTitle": {
+    "message": "Reset preferences"
+  },
+  "resetDesc": {
+    "message": "Restore default settings and erase local preferences"
+  },
+  "resetBtn": {
+    "message": "Reset"
+  },
+  "resetDone": {
+    "message": "Restored!"
+  },
   "homeTitle": {
     "message": "Main screen"
   },
@@ -48,7 +69,13 @@
     "message": "Support on Ko-fi"
   },
   "legalNotice": {
-    "message": "GDPR (EU 2016/679) compliant. Zero data collection, 100% on-device processing."
+    "message": "Compliant with GDPR (EU 2016/679), Italian Privacy Code (D.Lgs. 196/2003 & 101/2018), and ePrivacy (Dir. 2002/58/EC). Zero data collection, 100% local processing."
+  },
+  "licenseLabel": {
+    "message": "GPL-3.0"
+  },
+  "privacyLink": {
+    "message": "Privacy & Legal"
   },
   "versionLabel": {
     "message": "Version"

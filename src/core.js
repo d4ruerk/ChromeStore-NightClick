@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * Firefox/Chrome API polyfill: usa browser.* se chrome.* non è disponibile.
  * Questo permette a Skippy di funzionare su Firefox, Brave, Edge e Chrome
@@ -36,11 +37,45 @@ const SKIPPY_DEFAULTS = {
 };
 
 function skippyGetSettings(callback) {
-  chrome.storage.local.get(SKIPPY_DEFAULTS, callback);
+  if (globalThis.ncStorage) {
+    globalThis.ncStorage.get(SKIPPY_DEFAULTS)
+      .then((res) => callback(res || Object.assign({}, SKIPPY_DEFAULTS)))
+      .catch(() => callback(Object.assign({}, SKIPPY_DEFAULTS)));
+    return;
+  }
+  const hasNativeBrowser = typeof browser !== 'undefined' && !!(browser && browser.storage && browser.storage.local);
+  if (hasNativeBrowser) {
+    Promise.resolve(browser.storage.local.get(SKIPPY_DEFAULTS))
+      .then((res) => callback(res || Object.assign({}, SKIPPY_DEFAULTS)))
+      .catch(() => callback(Object.assign({}, SKIPPY_DEFAULTS)));
+    return;
+  }
+  if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+    chrome.storage.local.get(SKIPPY_DEFAULTS, (res) => {
+      if (chrome.runtime && chrome.runtime.lastError) {
+        callback(Object.assign({}, SKIPPY_DEFAULTS));
+        return;
+      }
+      callback(res || Object.assign({}, SKIPPY_DEFAULTS));
+    });
+    return;
+  }
+  callback(Object.assign({}, SKIPPY_DEFAULTS));
 }
 
 function skippyWatchSettings(onChange) {
-  chrome.storage.onChanged.addListener((changes, area) => {
+  if (globalThis.ncStorage) {
+    globalThis.ncStorage.onChanged((changes, area) => {
+      if (area !== 'local') return;
+      const updates = {};
+      for (const key in changes) updates[key] = changes[key].newValue;
+      onChange(updates);
+    });
+    return;
+  }
+  const storageApi = (typeof chrome !== 'undefined' && chrome.storage) ? chrome.storage : (typeof browser !== 'undefined' ? browser.storage : null);
+  if (!storageApi || !storageApi.onChanged) return;
+  storageApi.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     const updates = {};
     for (const key in changes) updates[key] = changes[key].newValue;
@@ -159,6 +194,7 @@ function skippyTextLooksLikeSkip(text) {
  */
 function skippyIsVisible(el) {
   if (!el || el.disabled) return false;
+  if (el.getAttribute && el.getAttribute('aria-disabled') === 'true') return false;
   if (el.getClientRects().length === 0) return false;
   const style = window.getComputedStyle(el);
   if (style.visibility === 'hidden' || style.display === 'none') return false;
@@ -189,8 +225,12 @@ function skippyFindButtonByPhrases(root, phrases) {
   const scope = root || document;
   const candidates = scope.querySelectorAll('button, [role="button"], a');
   for (const el of candidates) {
-    const label = el.getAttribute('aria-label') || el.textContent || '';
-    if (!skippyTextMatchesPhrases(label, phrases)) continue;
+    const labels = [
+      el.getAttribute && el.getAttribute('aria-label'),
+      el.getAttribute && el.getAttribute('title'),
+      el.textContent
+    ];
+    if (!labels.some((lbl) => skippyTextMatchesPhrases(lbl, phrases))) continue;
     if (!skippyIsVisible(el)) continue;
     return el;
   }
@@ -542,6 +582,7 @@ function skippyCreateAutoSkipLoop(config) {
   }
 
   function tick() {
+    if (document.hidden) return;
     const container = config.getContainer();
     // Se non c'è un player attivo (es. schermata di caricamento tra un
     // episodio e l'altro, o pagine del sito fuori dalla riproduzione) non
@@ -570,6 +611,7 @@ function skippyCreateAutoSkipLoop(config) {
 
       if (action.kind === 'next') {
         let el = findVisible(container, action.selectors);
+        let fallbackChecked = false;
 
         // Ripiego testuale multilingua (v1.7.0, vedi fallbackPhrases nella
         // documentazione sopra): solo se il selettore tecnico non ha
@@ -577,12 +619,15 @@ function skippyCreateAutoSkipLoop(config) {
         if (!el && action.fallbackPhrases && action.fallbackPhrases.length &&
             nowTick - lastNextFallbackAt >= nextFallbackIntervalMs) {
           lastNextFallbackAt = nowTick;
+          fallbackChecked = true;
           const candidate = skippyFindButtonByPhrases(container, action.fallbackPhrases);
           if (candidate) el = candidate;
         }
 
         if (!el) {
-          resetNextCandidate();
+          if (!action.fallbackPhrases || !action.fallbackPhrases.length || fallbackChecked) {
+            resetNextCandidate();
+          }
           continue;
         }
 
@@ -646,7 +691,7 @@ function skippyCreateAutoSkipLoop(config) {
   // (es. cambio episodio su Netflix, dove ".watch-video" viene ricreato).
   function rescopeObserver(container) {
     const target = container || document.documentElement;
-    if (observedTarget === target) return;
+    if (!target || observedTarget === target) return;
     if (observer) observer.disconnect();
     observer = new MutationObserver(scheduleTick);
     observer.observe(target, {

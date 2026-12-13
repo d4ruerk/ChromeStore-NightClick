@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * paramount.js
  * Configurazione di Skippy per Paramount+: sigla/recap/titoli di coda ed

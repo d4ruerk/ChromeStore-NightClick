@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * disney.js
  * Configurazione di Skippy per Disney+: sigla/recap/titoli di coda ed

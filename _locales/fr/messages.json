@@ -1,21 +1,86 @@
 {
-  "extName": { "message": "NightClick" },
-  "extDescription": { "message": "Mode sombre intelligent pour tous les sites, déblocage du clic droit et auto-skip pour le streaming." },
-  "darkModeTitle": { "message": "Mode Sombre Intelligent" },
-  "darkModeDesc": { "message": "Active le mode sombre natif ou applique un thème sombre aux sites uniquement clairs" },
-  "rightClickTitle": { "message": "Débloquer le Clic Droit" },
-  "rightClickDesc": { "message": "Restaure le menu contextuel et la sélection sur les sites qui les bloquent" },
-  "streamingTitle": { "message": "Auto-Skip Streaming" },
-  "skipIntroTitle": { "message": "Passer l'intro / récap" },
-  "skipIntroDesc": { "message": "Ignore intros et génériques sur Netflix, Prime Video, Disney+, etc." },
-  "autoNextTitle": { "message": "Épisode suivant auto" },
-  "autoNextDesc": { "message": "Passe automatiquement à l'épisode suivant" },
-  "settingsTitle": { "message": "Paramètres" },
-  "settingLanguage": { "message": "Langue" },
-  "settingLanguageDesc": { "message": "Choisir la langue de l'interface" },
-  "homeTitle": { "message": "Accueil" },
-  "supportBtn": { "message": "Soutenir sur Ko-fi" },
-  "legalNotice": { "message": "Conforme au RGPD (UE 2016/679). Zéro collecte de données, traitement 100% local." },
-  "versionLabel": { "message": "Version" },
-  "authorLabel": { "message": "Auteur" }
+  "extName": {
+    "message": "NightClick"
+  },
+  "extDescription": {
+    "message": "Mode sombre intelligent pour tous les sites, déblocage du clic droit et auto-skip pour le streaming."
+  },
+  "darkModeTitle": {
+    "message": "Mode Sombre Intelligent"
+  },
+  "darkModeToggle": {
+    "message": "Mode Nuit"
+  },
+  "darkModeDesc": {
+    "message": "Active le mode sombre natif ou applique un thème sombre aux sites uniquement clairs"
+  },
+  "rightClickTitle": {
+    "message": "Débloquer le Clic Droit"
+  },
+  "rightClickToggle": {
+    "message": "Activer Clic Droit & Copie"
+  },
+  "rightClickDesc": {
+    "message": "Restaure le menu contextuel et la sélection sur les sites qui les bloquent"
+  },
+  "safeModeNote": {
+    "message": "Mode Sûr : préserve la stabilité des applications web et les clics standard. Destiné à l'accessibilité et à un usage personnel légitime."
+  },
+  "streamingTitle": {
+    "message": "Auto-Skip Streaming"
+  },
+  "skipIntroTitle": {
+    "message": "Passer l'intro / récap"
+  },
+  "skipIntroDesc": {
+    "message": "Ignore intros, récaps et génériques sur Netflix, Prime Video, Disney+, Crunchyroll et Paramount+"
+  },
+  "autoNextTitle": {
+    "message": "Épisode suivant auto"
+  },
+  "autoNextDesc": {
+    "message": "Passe automatiquement à l'épisode suivant"
+  },
+  "settingsTitle": {
+    "message": "Paramètres"
+  },
+  "settingLanguage": {
+    "message": "Langue"
+  },
+  "settingLanguageDesc": {
+    "message": "Choisir la langue de l'interface"
+  },
+  "resetTitle": {
+    "message": "Réinitialiser les préférences"
+  },
+  "resetDesc": {
+    "message": "Restaure les paramètres par défaut locaux"
+  },
+  "resetBtn": {
+    "message": "Réinitialiser"
+  },
+  "resetDone": {
+    "message": "Réinitialisé !"
+  },
+  "homeTitle": {
+    "message": "Accueil"
+  },
+  "supportBtn": {
+    "message": "Soutenir sur Ko-fi"
+  },
+  "legalNotice": {
+    "message": "Conforme au RGPD (UE 2016/679), D.Lgs. 196/2003 (IT) et ePrivacy (Dir. 2002/58/CE). Zéro collecte de données, traitement 100% local."
+  },
+  "licenseLabel": {
+    "message": "GPL-3.0"
+  },
+  "privacyLink": {
+    "message": "Confidentialité & Mentions"
+  },
+  "versionLabel": {
+    "message": "Version"
+  },
+  "authorLabel": {
+    "message": "Auteur"
+  }
 }
